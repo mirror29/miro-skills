@@ -1,6 +1,6 @@
 {
   "name": "miro-skills",
-  "description": "mirror29 的 Agent Skills 合集：ai-daily-brief，以及收录自数字生命卡兹克 khazix-skills 的 agent-cast、leader、storage-analyzer、aihot、neat-freak、hv-analysis、khazix-writer。",
+  "description": "mirror29 的 Agent Skills 合集：ai-daily-brief，以及收录自数字生命卡兹克 khazix-skills 的 skill，和 Lauren Tan 的 pstack。",
   "owner": {
     "name": "mirror29"
   },
@@ -21,6 +21,12 @@
         "./hv-analysis",
         "./khazix-writer"
       ]
+    },
+    {
+      "name": "pstack",
+      "description": "if you want to go fast, go deep first. pstack helps you write less, but higher quality code. rigorous agent workflows you can parallelize with confidence.",
+      "version": "0.15.51",
+      "source": "./pstack-claude-code"
     }
   ]
 }

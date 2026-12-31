@@ -10,46 +10,101 @@
 帮我安装这个 skill：https://github.com/mirror29/miro-skills/tree/main/<skill-name>
 ```
 
-把 `<skill-name>` 换成你想装的那个，比如 `ai-daily-brief`、`agent-cast`、`leader`、`neat-freak`。Agent 会自己 clone 到对应目录，不用你操心路径。
+把 `<skill-name>` 换成仓库根目录里的那个，比如 `ai-daily-brief`、`agent-cast`、`leader`、`neat-freak`。pstack 的 skill 不在根目录，见下一节。Agent 会自己 clone 到对应目录，不用你操心路径。
 
 装的时候把整个 Skill 文件夹一起放进去，别只复制单个 `SKILL.md`——里面还带着配套脚本和参考资料，光看文字干不了活。另外，扫硬盘、联网调研、生成文件这些能力都需要 Agent 有读写文件和上网权限，纯网页聊天框用不了；具体用哪个模型或搜索工具都行，不挑厂商。
 
-手动安装就把整个目录放进 Agent 读取的 skills 目录：
+## 在 Claude Code / Codex / Gemini CLI 里使用
 
-| 工具 | 所有项目可用 | 只在某个项目里用 |
+三个工具都能用本仓库的 skill。插件安装和目录复制选一种，别两边都装，免得同一个 skill 出现两份。
+
+根目录 8 个 skill 的文件夹就在仓库根上。Cursor 用原来的 `pstack/`。Claude Code、Codex、Gemini CLI 用适配树 `pstack-claude-code/`：这是上游从 `pstack/` 生成的版本，skill 正文按非 Cursor 工具改过。部分 playbook 仍会提到 Cursor 插件 `cursor-team-kit` 里的 `/deslop`、`control-cli`、`control-ui`；没有这些工具时，用平常话说出同样的清理或操作要求即可。
+
+pstack 的 skill 会互相引用，也会读适配树里的 `docs/` 和 `agents/`。插件安装会保留这个目录结构。`install.sh` 会把每个 skill 摊平复制成 `<skill-name>/`，兄弟 skill 仍在旁边，但 `../../docs` 这种相对路径只在完整插件目录里成立。要完整跑 pstack，优先用插件。
+
+### 一次装到本机目录
+
+```bash
+git clone https://github.com/mirror29/miro-skills.git
+cd miro-skills
+./install.sh --target all --with-pstack
+```
+
+也可以不先 clone：
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mirror29/miro-skills/main/install.sh | bash -s -- --target all --with-pstack
+```
+
+`--target` 可以是 `claude`、`agents`、`gemini` 或 `all`。`--skills all` 是默认，只装根目录 8 个；加上 `--with-pstack` 才装 60 个适配后的 pstack skill。目标文件夹已存在时会跳过并提示，要覆盖就加 `--force`。先看会复制什么，加 `--dry-run`。
+
+| 工具 | 用户目录 | 项目目录 |
 |---|---|---|
 | Claude Code | `~/.claude/skills/<skill-name>/` | `.claude/skills/<skill-name>/` |
-| Codex、Gemini CLI、GitHub Copilot 等 | `~/.agents/skills/<skill-name>/` | `.agents/skills/<skill-name>/` |
+| Codex | `~/.agents/skills/<skill-name>/` | `.agents/skills/<skill-name>/` |
+| Gemini CLI | `~/.gemini/skills/<skill-name>/` 或 `~/.agents/skills/<skill-name>/` | `.gemini/skills/<skill-name>/` 或 `.agents/skills/<skill-name>/` |
 
-也可以把全部八个 Skill 当成一个插件装，以后跟着版本更新。Claude Code 里输入：
+Gemini CLI 会读取 `~/.gemini/skills/` 和 `~/.agents/skills/`。同一层里如果重名，`.agents/skills/` 优先。所以 `--target all` 会写入三处；只给 Gemini 用时，`--target agents` 或 `--target gemini` 选一处即可。
+
+更新目录安装：再跑一遍同样的 `install.sh`，并加上 `--force`。
+
+### Claude Code
+
+插件：
 
 ```text
 /plugin marketplace add mirror29/miro-skills
 /plugin install miro-skills@miro-skills
+/plugin install pstack@miro-skills
 ```
 
-更新：在 `/plugin` 的 Installed 里选 miro-skills 点 Update now，或在终端运行 `claude plugin update miro-skills@miro-skills`。第三方插件目录默认不自动更新，想省心就在 `/plugin` 的 Marketplaces 里选 miro-skills，打开 Enable auto-update。
+`miro-skills` 插件带根目录 8 个 skill，命令前缀是 `miro-skills:`。`pstack` 插件来自 `pstack-claude-code/`，命令前缀是 `pstack:`，例如 `/pstack:poteto-mode`。
 
-Codex 在终端运行：
+更新：`claude plugin update miro-skills@miro-skills` 和 `claude plugin update pstack@miro-skills`。第三方 marketplace 默认不自动更新，可在 `/plugin` 的 Marketplaces 里打开 auto-update。
+
+也可以不用插件，改跑 `./install.sh --target claude --with-pstack`，或把整个 skill 文件夹复制到 `~/.claude/skills/<skill-name>/`。pstack 请从 `pstack-claude-code/skills/<skill-name>/` 复制。
+
+### Codex
+
+插件：
 
 ```bash
 codex plugin marketplace add mirror29/miro-skills
 codex plugin add miro-skills@miro-skills
+codex plugin add pstack@miro-skills
 ```
+
+Codex 可以读取本仓库的 `.claude-plugin/marketplace.json`。`pstack-claude-code/plugin.json` 是 Agent Plugins 清单，并且带有 `skills/` 目录。
 
 更新：`codex plugin marketplace upgrade miro-skills`。
 
-插件装出来的 Skill 会带 `miro-skills:` 前缀（比如 `miro-skills:leader`）。插件和手动复制选一种就行，别两边都装，免得列表里出现两份一样的。
+也可以跑 `./install.sh --target agents --with-pstack`，或把整个 skill 文件夹复制到 `~/.agents/skills/<skill-name>/`。
 
-pstack 的 skill 不在仓库根目录，而在 `pstack/skills/<skill-name>/`。手动安装某一个时，把整个文件夹复制过去，例如 Claude Code：
+### Gemini CLI
+
+Gemini CLI 按目录发现 skill：用户级是 `~/.gemini/skills/<skill-name>/` 和 `~/.agents/skills/<skill-name>/`。它只认 skills 目录下再深一层的 `SKILL.md`，不会自动走进本仓库根目录或 `pstack-claude-code/skills/`。
+
+一次装齐，用：
 
 ```bash
-cp -R pstack/skills/poteto-mode ~/.claude/skills/poteto-mode/
+./install.sh --target gemini --with-pstack
 ```
 
-也就是放到 `~/.claude/skills/<skill-name>/`（或项目的 `.claude/skills/<skill-name>/`）。这些 skill 会互相引用，也会读 `pstack/agents/`、`pstack/docs/`，只拷一个 skill 文件夹时，部分流程会缺配套文件。pstack 也在 Cursor 插件市场官方提供，Cursor 里可直接安装官方插件。
+单个 skill 也可以用官方命令，`--path` 指向那个 skill 文件夹：
+
+```bash
+gemini skills install https://github.com/mirror29/miro-skills.git --path ai-daily-brief --consent
+gemini skills install https://github.com/mirror29/miro-skills.git --path pstack-claude-code/skills/poteto-mode --consent
+```
+
+`gemini skills install` 一次装一个 skill。扩展清单 `gemini-extension.json` 只会加载扩展根目录下的 `skills/`，本仓库没有把全部 skill 再复制一份到那里，所以这里不把 `gemini extensions install` 当作安装方式。
+
+更新目录安装：再跑 `./install.sh --target gemini --with-pstack --force`。若当时是用 `gemini skills install` 装的，先 `gemini skills uninstall <skill-name>`，再重新 install。
+
+Cursor 里继续用官方插件市场的 pstack，或直接使用本仓库的 `pstack/`。
 
 ## Skill 列表
+
 
 ### 我的 Skill
 

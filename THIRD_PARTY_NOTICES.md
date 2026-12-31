@@ -110,3 +110,18 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## pstack Claude Code tree
+
+This repository also redistributes the generated Claude Code tree copied
+unchanged from
+[cursor/plugins `harness/pstack/claude-code`](https://github.com/cursor/plugins/tree/main/harness/pstack/claude-code)
+into `pstack-claude-code/`.
+
+Source repository: https://github.com/cursor/plugins
+Source folder: https://github.com/cursor/plugins/tree/main/harness/pstack/claude-code
+Upstream commit SHA: `6806285baa693aa11896f68bdb1b9d12d54ff779`
+Author: Lauren Tan (@poteto, 土豆姐)
+
+That tree is generated from `pstack/` and remains under the same MIT License
+reproduced above (Copyright (c) 2026 Lauren Tan).
