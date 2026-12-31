@@ -1,12 +1,12 @@
 {
-  "name": "miro-skill",
+  "name": "miro-skills",
   "description": "mirror29 的 Agent Skills 合集：ai-daily-brief，以及收录自数字生命卡兹克 khazix-skills 的 agent-cast、leader、storage-analyzer、aihot、neat-freak、hv-analysis、khazix-writer。",
   "owner": {
     "name": "mirror29"
   },
   "plugins": [
     {
-      "name": "miro-skill",
+      "name": "miro-skills",
       "description": "Eight skills for daily AI briefing, multi-agent collaboration, goal setting, research, writing, project closeout and storage analysis.",
       "version": "1.0.0",
       "source": "./",

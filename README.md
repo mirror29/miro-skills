@@ -1,13 +1,13 @@
-# miro-skill
+# miro-skills
 
-这是个人 Agent Skills 合集。每个文件夹里放一份 SKILL.md，可在 Claude Code、Cursor、Codex 以及其他支持 Agent Skills 的工具中使用。
+这是 Szymon（mirror29）的个人 Agent Skills 合集，包含自用 skill 和收录的精选 skill，可在 Claude Code、Codex、Gemini CLI、GitHub Copilot 等支持 Agent Skills 的工具中使用。
 
 ## 安装方式
 
 在 Claude Code、Codex 等支持 Agent Skills 的工具里，直接说：
 
 ```
-帮我安装这个 skill：https://github.com/mirror29/miro-skill/tree/main/<skill-name>
+帮我安装这个 skill：https://github.com/mirror29/miro-skills/tree/main/<skill-name>
 ```
 
 把 `<skill-name>` 换成你想装的那个，比如 `ai-daily-brief`、`agent-cast`、`leader`、`neat-freak`。Agent 会自己 clone 到对应目录，不用你操心路径。
@@ -24,22 +24,22 @@
 也可以把全部八个 Skill 当成一个插件装，以后跟着版本更新。Claude Code 里输入：
 
 ```text
-/plugin marketplace add mirror29/miro-skill
-/plugin install miro-skill@miro-skill
+/plugin marketplace add mirror29/miro-skills
+/plugin install miro-skills@miro-skills
 ```
 
-更新：在 `/plugin` 的 Installed 里选 miro-skill 点 Update now，或在终端运行 `claude plugin update miro-skill@miro-skill`。第三方插件目录默认不自动更新，想省心就在 `/plugin` 的 Marketplaces 里选 miro-skill，打开 Enable auto-update。
+更新：在 `/plugin` 的 Installed 里选 miro-skills 点 Update now，或在终端运行 `claude plugin update miro-skills@miro-skills`。第三方插件目录默认不自动更新，想省心就在 `/plugin` 的 Marketplaces 里选 miro-skills，打开 Enable auto-update。
 
 Codex 在终端运行：
 
 ```bash
-codex plugin marketplace add mirror29/miro-skill
-codex plugin add miro-skill@miro-skill
+codex plugin marketplace add mirror29/miro-skills
+codex plugin add miro-skills@miro-skills
 ```
 
-更新：`codex plugin marketplace upgrade miro-skill`。
+更新：`codex plugin marketplace upgrade miro-skills`。
 
-插件装出来的 Skill 会带 `miro-skill:` 前缀（比如 `miro-skill:leader`）。插件和手动复制选一种就行，别两边都装，免得列表里出现两份一样的。
+插件装出来的 Skill 会带 `miro-skills:` 前缀（比如 `miro-skills:leader`）。插件和手动复制选一种就行，别两边都装，免得列表里出现两份一样的。
 
 ## Skill 列表
 
