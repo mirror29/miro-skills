@@ -1,6 +1,6 @@
 # miro-skills
 
-这是 Szymon（mirror29）的个人 Agent Skills 合集，包含自用 skill 和收录的精选 skill，可在 Claude Code、Codex、Gemini CLI、GitHub Copilot 等支持 Agent Skills 的工具中使用。
+这是 Miro 的个人 Agent Skills 合集，包含自用 skill 和收录的精选 skill，可在 Claude Code、Codex、Gemini CLI、GitHub Copilot 等支持 Agent Skills 的工具中使用。
 
 ## 安装方式
 
